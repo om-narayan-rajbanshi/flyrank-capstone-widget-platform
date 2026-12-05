@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acme Blog — Third-Party Customer Site</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 720px;
+      margin: 48px auto;
+      padding: 0 20px;
+      background: #f9fafb;
+      color: #111827;
+      line-height: 1.6;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      background: #e0e7ff;
+      color: #3730a3;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <span class="badge">External Host Origin (Port 5500)</span>
+  <h1>Building Resilient Distributed Systems</h1>
+  <p>
+    This is a standalone customer website hosted on a completely different origin from the
+    Widget Platform API (<code>http://localhost:3000</code>). Below is the embedded lead-capture
+    widget loaded via a single <code>&lt;script&gt;</code> tag:
+  </p>
+
+  <!-- One-line customer embed snippet -->
+  <script src="http://localhost:3000/widget.v1.js" data-widget-id="aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa" async></script>
+</body>
+</html>
