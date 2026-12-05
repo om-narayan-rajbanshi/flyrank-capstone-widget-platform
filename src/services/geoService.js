@@ -11,8 +11,12 @@ async function fetchWithTimeout(url, timeoutMs = 1500) {
 }
 
 async function queryProviderA(ip) {
-  if (process.env.GEO_PROVIDER_A_MODE === 'down') {
+  const mode = process.env.GEO_PROVIDER_A_MODE || 'live';
+  if (mode === 'down') {
     throw new Error('Provider A simulated down');
+  }
+  if (mode === 'mock') {
+    return { country: 'India', city: 'Chennai', provider: 'ip-api' };
   }
   const targetIp = ip === '127.0.0.1' || ip === '::1' ? '8.8.8.8' : ip;
   const data = await fetchWithTimeout(`http://ip-api.com/json/${encodeURIComponent(targetIp)}?fields=status,country,city`);
@@ -21,8 +25,12 @@ async function queryProviderA(ip) {
 }
 
 async function queryProviderB(ip) {
-  if (process.env.GEO_PROVIDER_B_MODE === 'down') {
+  const mode = process.env.GEO_PROVIDER_B_MODE || 'live';
+  if (mode === 'down') {
     throw new Error('Provider B simulated down');
+  }
+  if (mode === 'mock') {
+    return { country: 'United States', city: 'Mountain View', provider: 'ipapi' };
   }
   const targetIp = ip === '127.0.0.1' || ip === '::1' ? '8.8.8.8' : ip;
   const data = await fetchWithTimeout(`https://ipapi.co/${encodeURIComponent(targetIp)}/json/`);
