@@ -1,0 +1,13 @@
+name: embeddable-widget-lead-capture-platform
+track: backend-ai-engineering
+runtime: node
+base_url: http://localhost:3000
+run: docker compose up -d && npm install && npm run migrate && npm start
+seed: npm run seed
+test: npm test
+endpoints:
+  health: /health
+  widgets: /api/widgets
+  public_config: /api/public/widgets/:id/config
+  public_submissions: /api/public/submissions
+  dashboard_stats: /api/dashboard/stats
