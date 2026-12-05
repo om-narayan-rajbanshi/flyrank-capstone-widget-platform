@@ -37,7 +37,8 @@ All requirements from Section 6 and Acceptance Probes 1–6 from Section 13 veri
 
 ## Section 13 Acceptance Probes — Pasted Test Transcript (`npm test`)
 
-# npm test
+```text
+$ npm test
 
 > flyrank-capstone-widget-platform@1.0.0 test
 > node --test tests/*.test.js
@@ -76,3 +77,4 @@ All requirements from Section 6 and Acceptance Probes 1–6 from Section 13 veri
 ℹ skipped 0
 ℹ todo 0
 ℹ duration_ms 3382.6809
+```
